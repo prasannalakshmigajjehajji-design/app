@@ -1,0 +1,100 @@
+import React from 'react';
+import { X, Phone } from 'lucide-react';
+
+const translations = {
+  en: {
+    stitch: "Stitch Type",
+    price: "Estimated Price",
+    time: "Estimated Time",
+    whatsapp: "Send via WhatsApp",
+    close: "Close"
+  },
+  kn: {
+    stitch: "ಹೊಲಿಗೆ ಪ್ರಕಾರ",
+    price: "ಅಂದಾಜು ಬೆಲೆ",
+    time: "ಅಂದಾಜು ಸಮಯ",
+    whatsapp: "ವಾಟ್ಸಾಪ್ ಮೂಲಕ ಕಳುಹಿಸಿ",
+    close: "ಮುಚ್ಚಿ"
+  },
+  te: {
+    stitch: "కుట్టు రకం",
+    price: "అంచనా ధర",
+    time: "అంచనా సమయం",
+    whatsapp: "వాట్సాప్ ద్వారా పంపండి",
+    close: "మూసివేయి"
+  }
+};
+
+function DesignModal({ design, language, onClose }) {
+  const t = translations[language];
+  
+  const handleWhatsApp = () => {
+    const designName = language === 'kn' && design.name_kn ? design.name_kn : language === 'te' && design.name_te ? design.name_te : design.name;
+    const message = encodeURIComponent(`Hi! I'm interested in this design: ${designName}`);
+    window.open(`https://wa.me/919676193479?text=${message}`, '_blank');
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80" onClick={onClose} data-testid="design-modal">
+      <div className="bg-[#121212] rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+        <div className="sticky top-0 bg-[#121212] border-b border-white/10 p-4 flex justify-between items-center">
+          <h2 className="text-2xl font-bold" data-testid="modal-title">
+            {language === 'kn' && design.name_kn ? design.name_kn : language === 'te' && design.name_te ? design.name_te : design.name}
+          </h2>
+          <button onClick={onClose} className="text-gray-400 hover:text-white" data-testid="modal-close-button">
+            <X size={24} />
+          </button>
+        </div>
+        
+        <div className="p-6">
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <img
+                src={design.image_url}
+                alt={design.name}
+                className="w-full rounded-lg"
+                data-testid="modal-design-image"
+              />
+            </div>
+            
+            <div>
+              <div className="mb-6">
+                <p className="text-gray-300 mb-4" data-testid="modal-description">
+                  {language === 'kn' && design.description_kn ? design.description_kn : language === 'te' && design.description_te ? design.description_te : design.description}
+                </p>
+                
+                {design.stitch_type && (
+                  <div className="mb-3">
+                    <span className="text-gray-400">{t.stitch}:</span>
+                    <span className="ml-2 font-semibold" data-testid="modal-stitch-type">{design.stitch_type}</span>
+                  </div>
+                )}
+                
+                {design.estimated_price && (
+                  <div className="mb-3">
+                    <span className="text-gray-400">{t.price}:</span>
+                    <span className="ml-2 font-semibold gold-text" data-testid="modal-price">{design.estimated_price}</span>
+                  </div>
+                )}
+                
+                {design.estimated_time && (
+                  <div className="mb-3">
+                    <span className="text-gray-400">{t.time}:</span>
+                    <span className="ml-2 font-semibold" data-testid="modal-time">{design.estimated_time}</span>
+                  </div>
+                )}
+              </div>
+              
+              <button onClick={handleWhatsApp} className="btn-whatsapp w-full justify-center" data-testid="modal-whatsapp-button">
+                <Phone size={20} />
+                {t.whatsapp}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default DesignModal;
