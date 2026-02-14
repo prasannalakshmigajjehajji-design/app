@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar';
 
 const translations = {
   en: {
-    hero_title: "Exquisite Embroidery Designs",
+    hero_title: "Welcome to Prasanna's ThreadLine Studio",
     hero_subtitle: "Traditional craftsmanship meets modern elegance",
     hero_cta: "Browse Designs",
     hero_contact: "Contact Us",
