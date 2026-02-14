@@ -76,6 +76,12 @@ function Navbar({ language, onLanguageChange }) {
                 Logout
               </button>
             )}
+            
+            {!user && (
+              <button onClick={handleLogin} className="btn-primary" data-testid="login-button">
+                {t.login}
+              </button>
+            )}
           </div>
 
           <button
