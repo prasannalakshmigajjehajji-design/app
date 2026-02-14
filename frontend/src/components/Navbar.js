@@ -6,9 +6,9 @@ import axios from 'axios';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 const translations = {
-  en: { home: 'Home', gallery: 'Gallery', about: 'About', contact: 'Contact', admin: 'Admin' },
-  kn: { home: 'ಮುಖಪುಟ', gallery: 'ಗ್ಯಾಲರಿ', about: 'ನಮ್ಮ ಬಗ್ಗೆ', contact: 'ಸಂಪರ್ಕಿಸಿ', admin: 'ನಿರ್ವಾಹಕ' },
-  te: { home: 'హోమ్', gallery: 'గ్యాలరీ', about: 'మా గురించి', contact: 'సంప్రదించండి', admin: 'అడ్మిన్' }
+  en: { home: 'Home', gallery: 'Gallery', about: 'About', contact: 'Contact', admin: 'Admin', login: 'Login' },
+  kn: { home: 'ಮುಖಪುಟ', gallery: 'ಗ್ಯಾಲರಿ', about: 'ನಮ್ಮ ಬಗ್ಗೆ', contact: 'ಸಂಪರ್ಕಿಸಿ', admin: 'ನಿರ್ವಾಹಕ', login: 'ಲಾಗಿನ್' },
+  te: { home: 'హోమ్', gallery: 'గ్యాలరీ', about: 'మా గురించి', contact: 'సంప్రదించండి', admin: 'అడ్మిన్', login: 'లాగిన్' }
 };
 
 function Navbar({ language, onLanguageChange }) {
