@@ -167,19 +167,49 @@ function BulkUpload() {
                 <label className="block mb-2 text-sm font-medium" htmlFor="category">
                   {t.category}
                 </label>
-                <select
-                  id="category"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="search-input w-full"
-                  data-testid="category-select"
-                >
-                  {categories.map((cat) => (
-                    <option key={cat.id} value={cat.id} style={{background: '#121212'}}>
-                      {getCategoryName(cat)}
-                    </option>
-                  ))}
-                </select>
+                
+                {!showCustomCategory ? (
+                  <div className="space-y-2">
+                    <select
+                      id="category"
+                      value={category}
+                      onChange={(e) => setCategory(e.target.value)}
+                      className="search-input w-full"
+                      data-testid="category-select"
+                    >
+                      {categories.map((cat) => (
+                        <option key={cat.id} value={cat.id} style={{background: '#121212'}}>
+                          {getCategoryName(cat)}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => setShowCustomCategory(true)}
+                      className="text-sm gold-text hover:underline"
+                    >
+                      + Add Custom Category (e.g., Boat Neck, V Neck)
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <input
+                      type="text"
+                      value={customCategory}
+                      onChange={(e) => setCustomCategory(e.target.value)}
+                      placeholder="Enter custom category (e.g., Boat Neck)"
+                      className="search-input w-full"
+                      data-testid="custom-category-input"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowCustomCategory(false)}
+                      className="text-sm text-gray-400 hover:underline"
+                    >
+                      ← Back to default categories
+                    </button>
+                  </div>
+                )}
               </div>
               
               <div className="grid md:grid-cols-3 gap-4">
