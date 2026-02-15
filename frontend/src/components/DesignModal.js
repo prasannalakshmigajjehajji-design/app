@@ -1,5 +1,5 @@
-import React from 'react';
-import { X, Phone } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, Phone, ZoomIn, ZoomOut } from 'lucide-react';
 
 const translations = {
   en: {
