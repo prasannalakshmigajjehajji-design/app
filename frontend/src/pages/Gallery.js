@@ -12,31 +12,50 @@ const translations = {
     search: "Search designs...",
     all: "All",
     filter: "Filter by Category",
+    priceFilter: "Filter by Price",
     loading: "Loading designs...",
     no_designs: "No designs found",
     new: "NEW",
-    popular: "POPULAR"
+    popular: "POPULAR",
+    allPrices: "All Prices"
   },
   hi: {
     title: "डिज़ाइन गैलरी",
     search: "डिज़ाइन खोजें...",
     all: "सभी",
     filter: "श्रेणी द्वारा फ़िल्टर करें",
+    priceFilter: "कीमत द्वारा फ़िल्टर करें",
     loading: "लोड हो रहा है...",
     no_designs: "कोई डिज़ाइन नहीं मिला",
     new: "नया",
-    popular: "लोकप्रिय"
+    popular: "लोकप्रिय",
+    allPrices: "सभी कीमतें"
   },
   kn: {
     title: "ವಿನ್ಯಾಸ ಗ್ಯಾಲರಿ",
     search: "ವಿನ್ಯಾಸಗಳನ್ನು ಹುಡುಕಿ...",
     all: "ಎಲ್ಲಾ",
     filter: "ವರ್ಗದಿಂದ ಶೋಧಿಸಿ",
+    priceFilter: "ಬೆಲೆಯಿಂದ ಶೋಧಿಸಿ",
     loading: "ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
     no_designs: "ಆಕರ್ಷಕಗಳು ಸಿಗಲಿಲ್ಲ",
     new: "ಹೊಸದು",
-    popular: "ಪ್ರಮುಖ"
+    popular: "ಪ್ರಮುಖ",
+    allPrices: "ಎಲ್ಲಾ ಬೆಲೆಗಳು"
   },
+  te: {
+    title: "డిజైన్ గ్యాలరీ",
+    search: "డిజైన్లను వెతుకు...",
+    all: "అన్నీ",
+    filter: "వర్గం ద్వారా వడపోయండి",
+    priceFilter: "ధర ద్వారా వడపోయండి",
+    loading: "లోడ్ అవుతుంది...",
+    no_designs: "డిజైన్లు కనపడలేదు",
+    new: "కొత్తది",
+    popular: "ప్రముఖమైనది",
+    allPrices: "అన్ని ధరలు"
+  }
+};
   te: {
     title: "డిజైన్ గ్యాలరీ",
     search: "డిజైన్లను వెతుకు...",
