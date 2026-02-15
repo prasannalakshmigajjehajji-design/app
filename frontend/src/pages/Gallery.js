@@ -86,7 +86,7 @@ function Gallery() {
 
   useEffect(() => {
     fetchDesigns();
-  }, [selectedCategory, searchTerm]);
+  }, [selectedCategory, selectedPriceRange, searchTerm]);
 
   const fetchCategories = async () => {
     try {
