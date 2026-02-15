@@ -53,13 +53,17 @@ const translations = {
 };
 
 function DesignModal({ design, language, onClose }) {
+  const [zoom, setZoom] = useState(1);
   const t = translations[language];
   
   const handleWhatsApp = () => {
-    const designName = language === 'kn' && design.name_kn ? design.name_kn : language === 'te' && design.name_te ? design.name_te : design.name;
+    const designName = language === 'kn' && design.name_kn ? design.name_kn : language === 'te' && design.name_te ? design.name_te : language === 'hi' && design.name_hi ? design.name_hi : design.name;
     const message = encodeURIComponent(`Hi! I'm interested in this design: ${designName}`);
     window.open(`https://wa.me/919676193479?text=${message}`, '_blank');
   };
+
+  const handleZoomIn = () => setZoom(prev => Math.min(prev + 0.25, 3));
+  const handleZoomOut = () => setZoom(prev => Math.max(prev - 0.25, 1));
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80" onClick={onClose} data-testid="design-modal">
