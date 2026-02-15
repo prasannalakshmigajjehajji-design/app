@@ -17,6 +17,16 @@ const translations = {
     new: "NEW",
     popular: "POPULAR"
   },
+  hi: {
+    title: "डिज़ाइन गैलरी",
+    search: "डिज़ाइन खोजें...",
+    all: "सभी",
+    filter: "श्रेणी द्वारा फ़िल्टर करें",
+    loading: "लोड हो रहा है...",
+    no_designs: "कोई डिज़ाइन नहीं मिला",
+    new: "नया",
+    popular: "लोकप्रिय"
+  },
   kn: {
     title: "ವಿನ್ಯಾಸ ಗ್ಯಾಲರಿ",
     search: "ವಿನ್ಯಾಸಗಳನ್ನು ಹುಡುಕಿ...",
