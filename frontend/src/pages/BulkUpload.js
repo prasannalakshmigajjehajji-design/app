@@ -78,6 +78,8 @@ function BulkUpload() {
   const [language, setLanguage] = useState('en');
   const [files, setFiles] = useState([]);
   const [category, setCategory] = useState('neck');
+  const [customCategory, setCustomCategory] = useState('');
+  const [showCustomCategory, setShowCustomCategory] = useState(false);
   const [designAmount, setDesignAmount] = useState('');
   const [stitchingAmount, setStitchingAmount] = useState('');
   const [totalAmount, setTotalAmount] = useState('');
