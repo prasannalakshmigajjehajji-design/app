@@ -185,10 +185,10 @@ function Gallery() {
                   </div>
                   <div className="p-4">
                     <h3 className="font-bold text-lg mb-1" data-testid="design-name">
-                      {language === 'kn' && design.name_kn ? design.name_kn : language === 'te' && design.name_te ? design.name_te : design.name}
+                      {language === 'hi' && design.name_hi ? design.name_hi : language === 'kn' && design.name_kn ? design.name_kn : language === 'te' && design.name_te ? design.name_te : design.name}
                     </h3>
                     <p className="text-gray-400 text-sm">
-                      {language === 'kn' && design.description_kn ? design.description_kn : language === 'te' && design.description_te ? design.description_te : design.description}
+                      {language === 'hi' && design.description_hi ? design.description_hi : language === 'kn' && design.description_kn ? design.description_kn : language === 'te' && design.description_te ? design.description_te : design.description}
                     </p>
                   </div>
                 </div>
