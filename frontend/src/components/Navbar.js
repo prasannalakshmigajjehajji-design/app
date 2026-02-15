@@ -6,9 +6,10 @@ import axios from 'axios';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 const translations = {
-  en: { home: 'Home', gallery: 'Gallery', about: 'About', contact: 'Contact', admin: 'Admin', login: 'Login' },
-  kn: { home: 'ಮುಖಪುಟ', gallery: 'ಗ್ಯಾಲರಿ', about: 'ನಮ್ಮ ಬಗ್ಗೆ', contact: 'ಸಂಪರ್ಕಿಸಿ', admin: 'ನಿರ್ವಾಹಕ', login: 'ಲಾಗಿನ್' },
-  te: { home: 'హోమ్', gallery: 'గ్యాలరీ', about: 'మా గురించి', contact: 'సంప్రదించండి', admin: 'అడ్మిన్', login: 'లాగిన్' }
+  en: { home: 'Home', gallery: 'Gallery', about: 'About', contact: 'Contact', admin: 'Admin', upload: 'Upload', login: 'Login' },
+  kn: { home: 'ಮುಖಪುಟ', gallery: 'ಗ್ಯಾಲರಿ', about: 'ನಮ್ಮ ಬಗ್ಗೆ', contact: 'ಸಂಪರ್ಕಿಸಿ', admin: 'ನಿರ್ವಾಹಕ', upload: 'ಅಪ್ಲೋಡ್', login: 'ಲಾಗಿನ್' },
+  te: { home: 'హోమ్', gallery: 'గ్యాలరీ', about: 'మా గురించి', contact: 'సంప్రదించండి', admin: 'అడ్మిన్', upload: 'అప్‌లోడ్', login: 'లాగిన్' },
+  hi: { home: 'होम', gallery: 'गैलरी', about: 'हमारे बारे में', contact: 'संपर्क करें', admin: 'एडमिन', upload: 'अपलोड', login: 'लॉगिन' }
 };
 
 function Navbar({ language, onLanguageChange }) {
