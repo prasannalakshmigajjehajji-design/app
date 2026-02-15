@@ -88,11 +88,12 @@ function DesignModal({ design, language, onClose }) {
         
         <div className="p-6">
           <div className="grid md:grid-cols-2 gap-6">
-            <div>
+            <div className="overflow-auto" style={{maxHeight: '500px'}}>
               <img
                 src={design.image_url}
                 alt={design.name}
-                className="w-full rounded-lg"
+                className="w-full rounded-lg transition-transform duration-300"
+                style={{transform: `scale(${zoom})`}}
                 data-testid="modal-design-image"
               />
             </div>
@@ -100,7 +101,7 @@ function DesignModal({ design, language, onClose }) {
             <div>
               <div className="mb-6">
                 <p className="text-gray-300 mb-4" data-testid="modal-description">
-                  {language === 'kn' && design.description_kn ? design.description_kn : language === 'te' && design.description_te ? design.description_te : design.description}
+                  {language === 'kn' && design.description_kn ? design.description_kn : language === 'te' && design.description_te ? design.description_te : language === 'hi' && design.description_hi ? design.description_hi : design.description}
                 </p>
                 
                 {design.stitch_type && (
@@ -121,6 +122,27 @@ function DesignModal({ design, language, onClose }) {
                   <div className="mb-3">
                     <span className="text-gray-400">{t.time}:</span>
                     <span className="ml-2 font-semibold" data-testid="modal-time">{design.estimated_time}</span>
+                  </div>
+                )}
+                
+                {design.design_amount && (
+                  <div className="mb-3">
+                    <span className="text-gray-400">{t.designAmt}:</span>
+                    <span className="ml-2 font-semibold gold-text" data-testid="modal-design-amount">₹{design.design_amount}</span>
+                  </div>
+                )}
+                
+                {design.stitching_amount && (
+                  <div className="mb-3">
+                    <span className="text-gray-400">{t.stitchingAmt}:</span>
+                    <span className="ml-2 font-semibold gold-text" data-testid="modal-stitching-amount">₹{design.stitching_amount}</span>
+                  </div>
+                )}
+                
+                {design.total_amount && (
+                  <div className="mb-3">
+                    <span className="text-gray-400">{t.totalAmt}:</span>
+                    <span className="ml-2 font-semibold gold-text text-lg" data-testid="modal-total-amount">₹{design.total_amount}</span>
                   </div>
                 )}
               </div>
