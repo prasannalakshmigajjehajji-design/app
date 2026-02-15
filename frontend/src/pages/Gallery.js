@@ -127,7 +127,22 @@ function Gallery() {
       if (searchTerm) params.search = searchTerm;
       
       const response = await axios.get(`${BACKEND_URL}/api/designs`, { params });
-      setDesigns(response.data);
+      let filteredDesigns = response.data;
+      
+      // Filter by price range on frontend
+      if (selectedPriceRange) {
+        const [min, max] = selectedPriceRange.split('-').map(Number);
+        filteredDesigns = filteredDesigns.filter(design => {
+          const price = parseInt(design.total_amount) || 0;
+          if (max) {
+            return price >= min && price <= max;
+          } else {
+            return price >= min;
+          }
+        });
+      }
+      
+      setDesigns(filteredDesigns);
     } catch (error) {
       console.error('Failed to fetch designs:', error);
     } finally {
