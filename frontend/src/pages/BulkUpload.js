@@ -96,6 +96,13 @@ function BulkUpload() {
       toast.error('Please select images to upload');
       return;
     }
+    
+    const finalCategory = showCustomCategory && customCategory ? customCategory : category;
+    
+    if (!finalCategory) {
+      toast.error('Please select or enter a category');
+      return;
+    }
 
     setUploading(true);
     const formData = new FormData();
@@ -104,7 +111,7 @@ function BulkUpload() {
       formData.append('files', file);
     });
     
-    formData.append('category', category);
+    formData.append('category', finalCategory);
     formData.append('design_amount', designAmount);
     formData.append('stitching_amount', stitchingAmount);
     formData.append('total_amount', totalAmount);
@@ -124,6 +131,7 @@ function BulkUpload() {
       setDesignAmount('');
       setStitchingAmount('');
       setTotalAmount('');
+      setCustomCategory('');
       document.getElementById('file-input').value = '';
     } catch (error) {
       toast.error('Upload failed. Please try again.');
