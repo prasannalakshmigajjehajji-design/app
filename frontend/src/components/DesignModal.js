@@ -177,7 +177,7 @@ function DesignModal({ design, language, onClose }) {
                 )}
               </div>
               
-              <button onClick={handleWhatsApp} className="btn-whatsapp w-full justify-center" data-testid="modal-whatsapp-button">
+              <button onClick={handleWhatsAppShare} className="btn-whatsapp w-full justify-center" data-testid="modal-whatsapp-button">
                 <Phone size={20} />
                 {t.whatsapp}
               </button>
