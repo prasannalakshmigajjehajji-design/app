@@ -105,7 +105,10 @@ function Navbar({ language, onLanguageChange }) {
             <Link to="/about" className="hover-gold" onClick={() => setIsMenuOpen(false)} data-testid="mobile-about-link">{t.about}</Link>
             <Link to="/contact" className="hover-gold" onClick={() => setIsMenuOpen(false)} data-testid="mobile-contact-link">{t.contact}</Link>
             {user?.is_admin && (
-              <Link to="/admin" className="hover-gold" onClick={() => setIsMenuOpen(false)} data-testid="mobile-admin-link">{t.admin}</Link>
+              <>
+                <Link to="/upload" className="hover-gold" onClick={() => setIsMenuOpen(false)} data-testid="mobile-upload-link">{t.upload}</Link>
+                <Link to="/admin" className="hover-gold" onClick={() => setIsMenuOpen(false)} data-testid="mobile-admin-link">{t.admin}</Link>
+              </>
             )}
             
             <div className="flex items-center gap-2">
@@ -116,6 +119,7 @@ function Navbar({ language, onLanguageChange }) {
                 className="bg-transparent border border-white/10 rounded px-2 py-1 text-sm"
               >
                 <option value="en" style={{background: '#121212'}}>English</option>
+                <option value="hi" style={{background: '#121212'}}>हिंदी</option>
                 <option value="kn" style={{background: '#121212'}}>ಕನ್ನಡ</option>
                 <option value="te" style={{background: '#121212'}}>తెలుగు</option>
               </select>
