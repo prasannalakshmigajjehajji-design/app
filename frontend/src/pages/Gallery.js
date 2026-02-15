@@ -56,17 +56,6 @@ const translations = {
     allPrices: "అన్ని ధరలు"
   }
 };
-  te: {
-    title: "డిజైన్ గ్యాలరీ",
-    search: "డిజైన్లను వెతుకు...",
-    all: "అన్నీ",
-    filter: "వర్గం ద్వారా వడపోయండి",
-    loading: "లోడ్ అవుతుంది...",
-    no_designs: "డిజైన్లు కనపడలేదు",
-    new: "కొత్తది",
-    popular: "ప్రముఖమైనది"
-  }
-};
 
 function Gallery() {
   const [language, setLanguage] = useState('en');
