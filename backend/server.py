@@ -401,12 +401,12 @@ async def delete_design(design_id: str, request: Request):
 async def get_categories():
     return {
         "categories": [
-            {"id": "neck", "name": "Neck Designs", "name_kn": "ಕುತ್ತಿಗೆ ವಿನ್ಯಾಸಗಳು", "name_te": "నెక్ డిజైన్లు"},
-            {"id": "border", "name": "Border Designs", "name_kn": "ಗಡಿ ವಿನ್ಯಾಸಗಳು", "name_te": "బార్డర్ డిజైన్లు"},
-            {"id": "saree", "name": "Saree Designs", "name_kn": "ಸೀರೆ ವಿನ್ಯಾಸಗಳು", "name_te": "చీర డిజైన్లు"},
-            {"id": "logo", "name": "Logo Designs", "name_kn": "ಲೋಗೋ ವಿನ್ಯಾಸಗಳು", "name_te": "లోగో డిజైన్లు"},
-            {"id": "bridal", "name": "Bridal Designs", "name_kn": "ವಧು ವಿನ್ಯಾಸಗಳು", "name_te": "వధూవరుల డిజైన్లు"},
-            {"id": "kids", "name": "Kids Designs", "name_kn": "ಮಕ್ಕಳ ವಿನ್ಯಾಸಗಳು", "name_te": "పిల్లల డిజైన్లు"}
+            {"id": "neck", "name": "Neck Designs", "name_hi": "नेक डिज़ाइन", "name_kn": "ಕುತ್ತಿಗೆ ವಿನ್ಯಾಸಗಳು", "name_te": "నెక్ డిజైన్లు"},
+            {"id": "border", "name": "Border Designs", "name_hi": "बॉर्डर डिज़ाइन", "name_kn": "ಗಡಿ ವಿನ್ಯಾಸಗಳು", "name_te": "బార్డర్ డిజైన్లు"},
+            {"id": "saree", "name": "Saree Designs", "name_hi": "साड़ी डिज़ाइन", "name_kn": "ಸೀರೆ ವಿನ್ಯಾಸಗಳು", "name_te": "చీర డిజైన్లు"},
+            {"id": "logo", "name": "Logo Designs", "name_hi": "लोगो डिज़ाइन", "name_kn": "ಲೋಗೋ ವಿನ್ಯಾಸಗಳು", "name_te": "లోగో డిజైన్లు"},
+            {"id": "bridal", "name": "Bridal Designs", "name_hi": "दुल्हन डिज़ाइन", "name_kn": "ವಧು ವಿನ್ಯಾಸಗಳು", "name_te": "వధూవరుల డిజైన్లు"},
+            {"id": "kids", "name": "Kids Designs", "name_hi": "बच्चों के डिज़ाइन", "name_kn": "ಮಕ್ಕಳ ವಿನ್ಯಾಸಗಳು", "name_te": "పిల్లల డిజైన్లు"}
         ]
     }
 
