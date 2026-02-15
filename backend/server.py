@@ -288,7 +288,14 @@ async def create_design(design: DesignCreate, request: Request):
     return Design(**design_doc)
 
 @api_router.post("/designs/bulk")
-async def bulk_upload_designs(files: List[UploadFile] = File(...), request: Request = None):
+async def bulk_upload_designs(
+    files: List[UploadFile] = File(...),
+    category: str = "General",
+    design_amount: str = "",
+    stitching_amount: str = "",
+    total_amount: str = "",
+    request: Request = None
+):
     user = await get_user_from_session(request)
     if not user or not user.is_admin:
         raise HTTPException(status_code=403, detail="Admin access required")
@@ -307,14 +314,19 @@ async def bulk_upload_designs(files: List[UploadFile] = File(...), request: Requ
             "name": filename,
             "name_kn": "",
             "name_te": "",
-            "category": "General",
+            "name_hi": "",
+            "category": category,
             "description": f"Beautiful embroidery design",
             "description_kn": "",
             "description_te": "",
+            "description_hi": "",
             "image_url": f"data:image/png;base64,{image_base64}",
             "stitch_type": "Hand embroidery",
             "estimated_price": "₹500-1000",
             "estimated_time": "2-3 days",
+            "design_amount": design_amount,
+            "stitching_amount": stitching_amount,
+            "total_amount": total_amount,
             "is_popular": False,
             "is_new": True,
             "created_at": datetime.now(timezone.utc).isoformat()
