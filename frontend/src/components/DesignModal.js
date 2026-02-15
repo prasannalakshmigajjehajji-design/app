@@ -60,10 +60,38 @@ function DesignModal({ design, language, onClose }) {
   const [zoom, setZoom] = useState(1);
   const t = translations[language];
   
-  const handleWhatsApp = () => {
-    const designName = language === 'kn' && design.name_kn ? design.name_kn : language === 'te' && design.name_te ? design.name_te : language === 'hi' && design.name_hi ? design.name_hi : design.name;
-    const message = encodeURIComponent(`Hi! I'm interested in this design: ${designName}`);
-    window.open(`https://wa.me/919676193479?text=${message}`, '_blank');
+  const downloadImage = async () => {
+    try {
+      const response = await fetch(design.image_url);
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${design.name.replace(/\s+/g, '_')}.jpg`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Download failed:', error);
+    }
+  };
+  
+  const handleWhatsAppShare = async () => {
+    // First download the image
+    await downloadImage();
+    
+    // Then open WhatsApp with ONLY the price
+    const priceMessage = design.total_amount 
+      ? `Total: ₹${design.total_amount}`
+      : 'Design inquiry';
+    
+    const message = encodeURIComponent(priceMessage);
+    
+    // Small delay to ensure download starts
+    setTimeout(() => {
+      window.open(`https://wa.me/919676193479?text=${message}`, '_blank');
+    }, 500);
   };
 
   const handleZoomIn = () => setZoom(prev => Math.min(prev + 0.25, 3));
