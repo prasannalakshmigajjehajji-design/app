@@ -166,42 +166,101 @@ function Gallery() {
             {t.title}
           </h1>
           
-          <div className="mb-8 flex flex-col sm:flex-row gap-4">
-            <div className="flex-1 relative" data-testid="search-container">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
-              <input
-                type="text"
-                placeholder={t.search}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="search-input w-full pl-12"
-                data-testid="search-input"
-              />
+          <div className="mb-8 space-y-4">
+            <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex-1 relative" data-testid="search-container">
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+                <input
+                  type="text"
+                  placeholder={t.search}
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="search-input w-full pl-12"
+                  data-testid="search-input"
+                />
+              </div>
             </div>
             
-            <div className="flex gap-2 overflow-x-auto pb-2" data-testid="category-filters">
-              <button
-                onClick={() => setSelectedCategory('')}
-                className={`px-4 py-2 rounded-full whitespace-nowrap ${
-                  selectedCategory === '' ? 'btn-primary' : 'btn-secondary'
-                }`}
-                data-testid="category-all"
-              >
-                {t.all}
-              </button>
-              
-              {categories.map((cat) => (
+            <div>
+              <div className="text-sm text-gray-400 mb-2">{t.filter}</div>
+              <div className="flex gap-2 overflow-x-auto pb-2" data-testid="category-filters">
                 <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
+                  onClick={() => setSelectedCategory('')}
                   className={`px-4 py-2 rounded-full whitespace-nowrap ${
-                    selectedCategory === cat.id ? 'btn-primary' : 'btn-secondary'
+                    selectedCategory === '' ? 'btn-primary' : 'btn-secondary'
                   }`}
-                  data-testid={`category-${cat.id}`}
+                  data-testid="category-all"
                 >
-                  {language === 'hi' ? cat.name_hi : language === 'kn' ? cat.name_kn : language === 'te' ? cat.name_te : cat.name}
+                  {t.all}
                 </button>
-              ))}
+                
+                {categories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={`px-4 py-2 rounded-full whitespace-nowrap ${
+                      selectedCategory === cat.id ? 'btn-primary' : 'btn-secondary'
+                    }`}
+                    data-testid={`category-${cat.id}`}
+                  >
+                    {language === 'hi' ? cat.name_hi : language === 'kn' ? cat.name_kn : language === 'te' ? cat.name_te : cat.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+            
+            <div>
+              <div className="text-sm text-gray-400 mb-2">{t.priceFilter}</div>
+              <div className="flex gap-2 overflow-x-auto pb-2" data-testid="price-filters">
+                <button
+                  onClick={() => setSelectedPriceRange('')}
+                  className={`px-4 py-2 rounded-full whitespace-nowrap ${
+                    selectedPriceRange === '' ? 'btn-primary' : 'btn-secondary'
+                  }`}
+                >
+                  {t.allPrices}
+                </button>
+                <button
+                  onClick={() => setSelectedPriceRange('500-1000')}
+                  className={`px-4 py-2 rounded-full whitespace-nowrap ${
+                    selectedPriceRange === '500-1000' ? 'btn-primary' : 'btn-secondary'
+                  }`}
+                >
+                  ₹500-₹1000
+                </button>
+                <button
+                  onClick={() => setSelectedPriceRange('1000-2000')}
+                  className={`px-4 py-2 rounded-full whitespace-nowrap ${
+                    selectedPriceRange === '1000-2000' ? 'btn-primary' : 'btn-secondary'
+                  }`}
+                >
+                  ₹1000-₹2000
+                </button>
+                <button
+                  onClick={() => setSelectedPriceRange('2000-5000')}
+                  className={`px-4 py-2 rounded-full whitespace-nowrap ${
+                    selectedPriceRange === '2000-5000' ? 'btn-primary' : 'btn-secondary'
+                  }`}
+                >
+                  ₹2000-₹5000
+                </button>
+                <button
+                  onClick={() => setSelectedPriceRange('5000-10000')}
+                  className={`px-4 py-2 rounded-full whitespace-nowrap ${
+                    selectedPriceRange === '5000-10000' ? 'btn-primary' : 'btn-secondary'
+                  }`}
+                >
+                  ₹5000-₹10000
+                </button>
+                <button
+                  onClick={() => setSelectedPriceRange('10000-999999')}
+                  className={`px-4 py-2 rounded-full whitespace-nowrap ${
+                    selectedPriceRange === '10000-999999' ? 'btn-primary' : 'btn-secondary'
+                  }`}
+                >
+                  ₹10000+
+                </button>
+              </div>
             </div>
           </div>
 
