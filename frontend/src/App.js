@@ -25,6 +25,14 @@ function AppRouter() {
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
       <Route
+        path="/upload"
+        element={
+          <ProtectedRoute>
+            <BulkUpload />
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/admin"
         element={
           <ProtectedRoute>
