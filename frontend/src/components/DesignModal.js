@@ -68,13 +68,22 @@ function DesignModal({ design, language, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80" onClick={onClose} data-testid="design-modal">
       <div className="bg-[#121212] rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        <div className="sticky top-0 bg-[#121212] border-b border-white/10 p-4 flex justify-between items-center">
+        <div className="sticky top-0 bg-[#121212] border-b border-white/10 p-4 flex justify-between items-center z-10">
           <h2 className="text-2xl font-bold" data-testid="modal-title">
-            {language === 'kn' && design.name_kn ? design.name_kn : language === 'te' && design.name_te ? design.name_te : design.name}
+            {language === 'kn' && design.name_kn ? design.name_kn : language === 'te' && design.name_te ? design.name_te : language === 'hi' && design.name_hi ? design.name_hi : design.name}
           </h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-white" data-testid="modal-close-button">
-            <X size={24} />
-          </button>
+          <div className="flex items-center gap-2">
+            <button onClick={handleZoomOut} disabled={zoom === 1} className="p-2 hover:bg-white/10 rounded" data-testid="zoom-out-button">
+              <ZoomOut size={20} className={zoom === 1 ? 'text-gray-600' : 'text-white'} />
+            </button>
+            <span className="text-sm text-gray-400">{Math.round(zoom * 100)}%</span>
+            <button onClick={handleZoomIn} disabled={zoom === 3} className="p-2 hover:bg-white/10 rounded" data-testid="zoom-in-button">
+              <ZoomIn size={20} className={zoom === 3 ? 'text-gray-600' : 'text-white'} />
+            </button>
+            <button onClick={onClose} className="text-gray-400 hover:text-white ml-2" data-testid="modal-close-button">
+              <X size={24} />
+            </button>
+          </div>
         </div>
         
         <div className="p-6">
