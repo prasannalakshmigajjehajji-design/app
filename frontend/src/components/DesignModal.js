@@ -136,13 +136,6 @@ function DesignModal({ design, language, onClose }) {
                   </div>
                 )}
                 
-                {design.estimated_price && !design.design_amount && (
-                  <div className="mb-3">
-                    <span className="text-gray-400">{t.price}:</span>
-                    <span className="ml-2 font-semibold gold-text" data-testid="modal-price">{design.estimated_price}</span>
-                  </div>
-                )}
-                
                 {!design.design_amount && !design.stitching_amount && !design.total_amount && (
                   <div className="mb-4 p-4 bg-[#1c1c1c] rounded-lg border border-[#D4AF37]/30 text-center">
                     <div className="text-sm text-gray-400">💬 Contact us for pricing details</div>
