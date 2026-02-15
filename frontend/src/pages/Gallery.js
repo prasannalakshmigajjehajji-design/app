@@ -142,7 +142,7 @@ function Gallery() {
                   }`}
                   data-testid={`category-${cat.id}`}
                 >
-                  {language === 'kn' ? cat.name_kn : language === 'te' ? cat.name_te : cat.name}
+                  {language === 'hi' ? cat.name_hi : language === 'kn' ? cat.name_kn : language === 'te' ? cat.name_te : cat.name}
                 </button>
               ))}
             </div>
