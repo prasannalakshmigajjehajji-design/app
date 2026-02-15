@@ -104,6 +104,31 @@ function DesignModal({ design, language, onClose }) {
                   {language === 'kn' && design.description_kn ? design.description_kn : language === 'te' && design.description_te ? design.description_te : language === 'hi' && design.description_hi ? design.description_hi : design.description}
                 </p>
                 
+                {design.design_amount && (
+                  <div className="mb-4 p-4 bg-[#1c1c1c] rounded-lg border border-[#D4AF37]/30">
+                    <div className="text-sm text-gray-400 mb-2">💰 Pricing Details:</div>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-gray-300">{t.designAmt}:</span>
+                      <span className="font-bold text-lg gold-text" data-testid="modal-design-amount">₹{design.design_amount}</span>
+                    </div>
+                    {design.stitching_amount && (
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-gray-300">{t.stitchingAmt}:</span>
+                        <span className="font-bold text-lg gold-text" data-testid="modal-stitching-amount">₹{design.stitching_amount}</span>
+                      </div>
+                    )}
+                    {design.total_amount && (
+                      <>
+                        <div className="border-t border-white/10 my-2"></div>
+                        <div className="flex justify-between items-center">
+                          <span className="font-semibold text-white">{t.totalAmt}:</span>
+                          <span className="font-bold text-2xl gold-text" data-testid="modal-total-amount">₹{design.total_amount}</span>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+                
                 {design.stitch_type && (
                   <div className="mb-3">
                     <span className="text-gray-400">{t.stitch}:</span>
@@ -111,7 +136,7 @@ function DesignModal({ design, language, onClose }) {
                   </div>
                 )}
                 
-                {design.estimated_price && (
+                {design.estimated_price && !design.design_amount && (
                   <div className="mb-3">
                     <span className="text-gray-400">{t.price}:</span>
                     <span className="ml-2 font-semibold gold-text" data-testid="modal-price">{design.estimated_price}</span>
@@ -125,24 +150,9 @@ function DesignModal({ design, language, onClose }) {
                   </div>
                 )}
                 
-                {design.design_amount && (
-                  <div className="mb-3">
-                    <span className="text-gray-400">{t.designAmt}:</span>
-                    <span className="ml-2 font-semibold gold-text" data-testid="modal-design-amount">₹{design.design_amount}</span>
-                  </div>
-                )}
-                
-                {design.stitching_amount && (
-                  <div className="mb-3">
-                    <span className="text-gray-400">{t.stitchingAmt}:</span>
-                    <span className="ml-2 font-semibold gold-text" data-testid="modal-stitching-amount">₹{design.stitching_amount}</span>
-                  </div>
-                )}
-                
-                {design.total_amount && (
-                  <div className="mb-3">
-                    <span className="text-gray-400">{t.totalAmt}:</span>
-                    <span className="ml-2 font-semibold gold-text text-lg" data-testid="modal-total-amount">₹{design.total_amount}</span>
+                {!design.design_amount && !design.stitching_amount && !design.total_amount && (
+                  <div className="mb-4 p-4 bg-[#1c1c1c] rounded-lg border border-[#D4AF37]/30 text-center">
+                    <div className="text-sm text-gray-400">💬 Contact us for pricing details</div>
                   </div>
                 )}
               </div>
