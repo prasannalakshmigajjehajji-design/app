@@ -187,20 +187,14 @@ function Gallery() {
                     <h3 className="font-bold text-lg mb-1" data-testid="design-name">
                       {language === 'hi' && design.name_hi ? design.name_hi : language === 'kn' && design.name_kn ? design.name_kn : language === 'te' && design.name_te ? design.name_te : design.name}
                     </h3>
-                    <p className="text-gray-400 text-sm mb-3">
+                    <p className="text-gray-400 text-sm mb-2">
                       {language === 'hi' && design.description_hi ? design.description_hi : language === 'kn' && design.description_kn ? design.description_kn : language === 'te' && design.description_te ? design.description_te : design.description}
                     </p>
                     
-                    {design.total_amount ? (
-                      <div className="bg-[#D4AF37]/10 border-2 border-[#D4AF37] rounded-lg p-3 mt-3">
-                        <div className="text-center">
-                          <div className="text-xs text-gray-300 mb-1">TOTAL PRICE</div>
-                          <div className="text-2xl font-bold gold-text">₹{design.total_amount}</div>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="bg-[#1c1c1c] border border-white/10 rounded-lg p-3 mt-3 text-center">
-                        <div className="text-xs text-gray-400">Contact for Price</div>
+                    {design.total_amount && (
+                      <div className="flex items-center justify-between pt-2 border-t border-white/10 mt-2">
+                        <span className="text-sm text-gray-400">Total:</span>
+                        <span className="font-bold text-xl gold-text">₹{design.total_amount}</span>
                       </div>
                     )}
                   </div>
