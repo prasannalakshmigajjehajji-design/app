@@ -70,10 +70,32 @@ function Gallery() {
 
   const fetchCategories = async () => {
     try {
-      const response = await axios.get(`${BACKEND_URL}/api/categories`);
-      setCategories(response.data.categories);
+      // Fetch all unique categories from designs
+      const response = await axios.get(`${BACKEND_URL}/api/designs`);
+      const allDesigns = response.data;
+      
+      // Get unique categories
+      const uniqueCategories = [...new Set(allDesigns.map(d => d.category))];
+      
+      // Create category objects
+      const dynamicCategories = uniqueCategories.map(cat => ({
+        id: cat,
+        name: cat.charAt(0).toUpperCase() + cat.slice(1).replace(/_/g, ' '),
+        name_hi: cat.charAt(0).toUpperCase() + cat.slice(1).replace(/_/g, ' '),
+        name_kn: cat.charAt(0).toUpperCase() + cat.slice(1).replace(/_/g, ' '),
+        name_te: cat.charAt(0).toUpperCase() + cat.slice(1).replace(/_/g, ' ')
+      }));
+      
+      setCategories(dynamicCategories);
     } catch (error) {
       console.error('Failed to fetch categories:', error);
+      // Fallback to default categories from API
+      try {
+        const response = await axios.get(`${BACKEND_URL}/api/categories`);
+        setCategories(response.data.categories);
+      } catch (err) {
+        console.error('Failed to fetch fallback categories:', err);
+      }
     }
   };
 
