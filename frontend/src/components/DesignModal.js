@@ -105,40 +105,48 @@ function DesignModal({ design, language, onClose }) {
                 </p>
                 
                 {design.design_amount && (
-                  <div className="mb-4 p-4 bg-[#1c1c1c] rounded-lg border border-[#D4AF37]/30">
-                    <div className="text-sm text-gray-400 mb-2">💰 Pricing Details:</div>
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-gray-300">{t.designAmt}:</span>
-                      <span className="font-bold text-lg gold-text" data-testid="modal-design-amount">₹{design.design_amount}</span>
+                  <div className="mb-6 p-6 bg-gradient-to-br from-[#D4AF37]/20 to-[#D4AF37]/5 rounded-xl border-2 border-[#D4AF37]">
+                    <div className="text-center mb-4">
+                      <div className="text-sm text-gray-300 mb-3">💰 PRICING BREAKDOWN</div>
                     </div>
-                    {design.stitching_amount && (
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-gray-300">{t.stitchingAmt}:</span>
-                        <span className="font-bold text-lg gold-text" data-testid="modal-stitching-amount">₹{design.stitching_amount}</span>
+                    
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center bg-black/30 p-3 rounded-lg">
+                        <span className="text-white font-medium">Design Work:</span>
+                        <span className="text-2xl font-bold gold-text" data-testid="modal-design-amount">₹{design.design_amount}</span>
                       </div>
-                    )}
-                    {design.total_amount && (
-                      <>
-                        <div className="border-t border-white/10 my-2"></div>
-                        <div className="flex justify-between items-center">
-                          <span className="font-semibold text-white">{t.totalAmt}:</span>
-                          <span className="font-bold text-2xl gold-text" data-testid="modal-total-amount">₹{design.total_amount}</span>
+                      
+                      {design.stitching_amount && (
+                        <div className="flex justify-between items-center bg-black/30 p-3 rounded-lg">
+                          <span className="text-white font-medium">Stitching Work:</span>
+                          <span className="text-2xl font-bold gold-text" data-testid="modal-stitching-amount">₹{design.stitching_amount}</span>
                         </div>
-                      </>
-                    )}
+                      )}
+                      
+                      {design.total_amount && (
+                        <>
+                          <div className="border-t-2 border-[#D4AF37] my-3"></div>
+                          <div className="flex justify-between items-center bg-[#D4AF37] p-4 rounded-lg">
+                            <span className="text-black font-bold text-lg">TOTAL AMOUNT:</span>
+                            <span className="text-3xl font-bold text-black" data-testid="modal-total-amount">₹{design.total_amount}</span>
+                          </div>
+                        </>
+                      )}
+                    </div>
                   </div>
                 )}
                 
                 {design.stitch_type && (
-                  <div className="mb-3">
-                    <span className="text-gray-400">{t.stitch}:</span>
-                    <span className="ml-2 font-semibold" data-testid="modal-stitch-type">{design.stitch_type}</span>
+                  <div className="mb-3 bg-[#1c1c1c] p-3 rounded-lg">
+                    <span className="text-gray-400 text-sm">Stitch Type:</span>
+                    <span className="ml-2 font-semibold text-white" data-testid="modal-stitch-type">{design.stitch_type}</span>
                   </div>
                 )}
                 
                 {!design.design_amount && !design.stitching_amount && !design.total_amount && (
-                  <div className="mb-4 p-4 bg-[#1c1c1c] rounded-lg border border-[#D4AF37]/30 text-center">
-                    <div className="text-sm text-gray-400">💬 Contact us for pricing details</div>
+                  <div className="mb-6 p-6 bg-[#1c1c1c] rounded-xl border-2 border-[#D4AF37]/30 text-center">
+                    <div className="text-lg text-gray-300 mb-2">💬 For Pricing Information</div>
+                    <div className="text-sm text-gray-400">Please contact us via WhatsApp</div>
                   </div>
                 )}
               </div>
