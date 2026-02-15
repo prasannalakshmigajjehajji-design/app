@@ -55,7 +55,10 @@ function Navbar({ language, onLanguageChange }) {
             <Link to="/about" className="hover-gold" data-testid="navbar-about-link">{t.about}</Link>
             <Link to="/contact" className="hover-gold" data-testid="navbar-contact-link">{t.contact}</Link>
             {user?.is_admin && (
-              <Link to="/admin" className="hover-gold" data-testid="navbar-admin-link">{t.admin}</Link>
+              <>
+                <Link to="/upload" className="hover-gold" data-testid="navbar-upload-link">{t.upload}</Link>
+                <Link to="/admin" className="hover-gold" data-testid="navbar-admin-link">{t.admin}</Link>
+              </>
             )}
             
             <div className="flex items-center gap-2" data-testid="language-selector">
