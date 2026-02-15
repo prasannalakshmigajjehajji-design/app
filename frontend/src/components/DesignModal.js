@@ -6,22 +6,49 @@ const translations = {
     stitch: "Stitch Type",
     price: "Estimated Price",
     time: "Estimated Time",
+    designAmt: "Design Amount",
+    stitchingAmt: "Stitching Amount",
+    totalAmt: "Total Amount",
     whatsapp: "Send via WhatsApp",
-    close: "Close"
+    close: "Close",
+    zoomIn: "Zoom In",
+    zoomOut: "Zoom Out"
   },
   kn: {
     stitch: "ಹೊಲಿಗೆ ಪ್ರಕಾರ",
     price: "ಅಂದಾಜು ಬೆಲೆ",
     time: "ಅಂದಾಜು ಸಮಯ",
+    designAmt: "ವಿನ್ಯಾಸ ಮೊತ್ತ",
+    stitchingAmt: "ಹೊಲಿಗೆ ಮೊತ್ತ",
+    totalAmt: "ಒಟ್ಟು ಮೊತ್ತ",
     whatsapp: "ವಾಟ್ಸಾಪ್ ಮೂಲಕ ಕಳುಹಿಸಿ",
-    close: "ಮುಚ್ಚಿ"
+    close: "ಮುಚ್ಚಿ",
+    zoomIn: "ಜೂಮ್ ಇನ್",
+    zoomOut: "ಜೂಮ್ ಔಟ್"
   },
   te: {
     stitch: "కుట్టు రకం",
     price: "అంచనా ధర",
     time: "అంచనా సమయం",
+    designAmt: "డిజైన్ మొత్తం",
+    stitchingAmt: "కుట్టు మొత్తం",
+    totalAmt: "మొత్తం మొత్తం",
     whatsapp: "వాట్సాప్ ద్వారా పంపండి",
-    close: "మూసివేయి"
+    close: "మూసివేయి",
+    zoomIn: "జూమ్ ఇన్",
+    zoomOut: "జూమ్ ఔట్"
+  },
+  hi: {
+    stitch: "सिलाई प्रकार",
+    price: "अनुमानित कीमत",
+    time: "अनुमानित समय",
+    designAmt: "डिज़ाइन राशि",
+    stitchingAmt: "सिलाई राशि",
+    totalAmt: "कुल राशि",
+    whatsapp: "व्हाट्सएप के माध्यम से भेजें",
+    close: "बंद करें",
+    zoomIn: "ज़ूम इन",
+    zoomOut: "ज़ूम आउट"
   }
 };
 
