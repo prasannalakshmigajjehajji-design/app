@@ -68,14 +68,19 @@ class DesignCreate(BaseModel):
     name: str
     name_kn: Optional[str] = None
     name_te: Optional[str] = None
+    name_hi: Optional[str] = None
     category: str
     description: str
     description_kn: Optional[str] = None
     description_te: Optional[str] = None
+    description_hi: Optional[str] = None
     image_base64: str
     stitch_type: Optional[str] = None
     estimated_price: Optional[str] = None
     estimated_time: Optional[str] = None
+    design_amount: Optional[str] = None
+    stitching_amount: Optional[str] = None
+    total_amount: Optional[str] = None
     is_popular: bool = False
     is_new: bool = False
 
