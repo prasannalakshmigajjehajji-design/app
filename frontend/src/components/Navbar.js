@@ -70,6 +70,7 @@ function Navbar({ language, onLanguageChange }) {
                 data-testid="language-dropdown"
               >
                 <option value="en" style={{background: '#121212'}}>English</option>
+                <option value="hi" style={{background: '#121212'}}>हिंदी</option>
                 <option value="kn" style={{background: '#121212'}}>ಕನ್ನಡ</option>
                 <option value="te" style={{background: '#121212'}}>తెలుగు</option>
               </select>
