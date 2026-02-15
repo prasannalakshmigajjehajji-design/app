@@ -9,7 +9,8 @@ const translations = {
     designAmt: "Design Amount",
     stitchingAmt: "Stitching Amount",
     totalAmt: "Total Amount",
-    whatsapp: "Send via WhatsApp",
+    whatsapp: "Share via WhatsApp",
+    download: "Download Image",
     close: "Close",
     zoomIn: "Zoom In",
     zoomOut: "Zoom Out"
@@ -21,7 +22,8 @@ const translations = {
     designAmt: "ವಿನ್ಯಾಸ ಮೊತ್ತ",
     stitchingAmt: "ಹೊಲಿಗೆ ಮೊತ್ತ",
     totalAmt: "ಒಟ್ಟು ಮೊತ್ತ",
-    whatsapp: "ವಾಟ್ಸಾಪ್ ಮೂಲಕ ಕಳುಹಿಸಿ",
+    whatsapp: "ವಾಟ್ಸಾಪ್ ಮೂಲಕ ಹಂಚಿ",
+    download: "ಚಿತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
     close: "ಮುಚ್ಚಿ",
     zoomIn: "ಜೂಮ್ ಇನ್",
     zoomOut: "ಜೂಮ್ ಔಟ್"
@@ -33,7 +35,8 @@ const translations = {
     designAmt: "డిజైన్ మొత్తం",
     stitchingAmt: "కుట్టు మొత్తం",
     totalAmt: "మొత్తం మొత్తం",
-    whatsapp: "వాట్సాప్ ద్వారా పంపండి",
+    whatsapp: "వాట్సాప్ ద్వారా షేర్ చేయండి",
+    download: "చిత్రాన్ని డౌన్‌లోడ్ చేయండి",
     close: "మూసివేయి",
     zoomIn: "జూమ్ ఇన్",
     zoomOut: "జూమ్ ఔట్"
@@ -45,7 +48,8 @@ const translations = {
     designAmt: "डिज़ाइन राशि",
     stitchingAmt: "सिलाई राशि",
     totalAmt: "कुल राशि",
-    whatsapp: "व्हाट्सएप के माध्यम से भेजें",
+    whatsapp: "व्हाट्सएप पर शेयर करें",
+    download: "चित्र डाउनलोड करें",
     close: "बंद करें",
     zoomIn: "ज़ूम इन",
     zoomOut: "ज़ूम आउट"
