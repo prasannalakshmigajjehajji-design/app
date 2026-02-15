@@ -197,13 +197,6 @@ function Gallery() {
                         <span className="font-bold text-lg gold-text">₹{design.total_amount}</span>
                       </div>
                     )}
-                    
-                    {!design.total_amount && design.estimated_price && (
-                      <div className="flex items-center justify-between pt-2 border-t border-white/10">
-                        <span className="text-xs text-gray-400">Price:</span>
-                        <span className="font-semibold text-sm gold-text">{design.estimated_price}</span>
-                      </div>
-                    )}
                   </div>
                 </div>
               ))}
